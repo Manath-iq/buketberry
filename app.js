@@ -56,6 +56,53 @@ document.addEventListener('keydown', e => {
 })
 
 const dialog = find('dialog')
+// A manual popover keeps the petals above the modal without delaying keyboard focus.
+const wave = document.createElement('div')
+wave.className = 'flower-wave'
+wave.popover = 'manual'
+wave.setAttribute('aria-hidden', 'true')
+document.body.append(wave)
+function clearWave() {
+  wave.hidePopover?.()
+  wave.replaceChildren()
+  dialog.classList.remove('blooming')
+}
+dialog.addEventListener('close', clearWave)
+
+function bloom(button) {
+  if (!wave.showPopover || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const source = button.querySelector('img')
+  const rect = source.getBoundingClientRect()
+  const x = rect.left + rect.width / 2
+  const y = rect.top + rect.height / 2
+  dialog.classList.add('blooming')
+  wave.showPopover()
+  const width = wave.clientWidth, height = wave.clientHeight
+  const step = Math.max(92, Math.max(width, height) / 8)
+  const reach = Math.hypot(Math.max(x, width-x), Math.max(y, height-y))
+  const motions = []
+  for (let row = 0; row * step < height + step/2; row++) {
+    for (let col = 0; col * step < width + step/2; col++) {
+      const cx = (col + (row % 2) * .5) * step
+      const cy = row * step
+      const distance = Math.hypot(cx-x, cy-y) / reach
+      const size = step * (1.65 + Math.random() * .38)
+      const flower = source.cloneNode()
+      flower.style.cssText = `width:${size}px;left:${cx-size/2}px;top:${cy-size/2}px`
+      wave.append(flower)
+      const angle = Math.random() * 360
+      const motion = flower.animate([
+        {transform:`translate(${(x-cx)*.2}px,${(y-cy)*.2}px) rotate(${angle-35}deg) scale(0)`, easing:'cubic-bezier(.22,.7,.25,1)'},
+        {transform:`translate(0,0) rotate(${angle}deg) scale(1)`, offset:.43, opacity:1},
+        {transform:`translate(0,-5%) rotate(${angle+5}deg) scale(1.02)`, offset:.59, opacity:1, easing:'ease-in'},
+        {transform:`translate(0,-32%) rotate(${angle+28}deg) scale(.5)`, opacity:0}
+      ], {duration:760, delay:distance*300, fill:'both'})
+      motions.push(motion.finished)
+    }
+  }
+  Promise.all(motions).then(clearWave, () => {}) // Closing early cancels the animations.
+}
+
 const wish = find('#wish')
 const copy = find('.copy')
 const drafts = new Map()
@@ -75,6 +122,7 @@ for (const button of document.querySelectorAll('[data-pick]')) {
     resetCopy()
     dialog.showModal()
     dialog.scrollTop = 0
+    if (flowers[current]) bloom(button)
   }
 }
 wish.oninput = () => {

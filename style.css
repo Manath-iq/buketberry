@@ -28,7 +28,7 @@ p{color:#565656;margin:2.5vw 0 3vw;max-width:32em}
 .hero{height:111vw}
 .back,.poem div{font:italic 400 11.6vw/.94 Lora,serif;letter-spacing:-.09em}
 .back{position:absolute;color:white;left:-2vw;top:3vw;font-size:22.3vw;user-select:none}
-.spray{position:absolute;top:20vw;left:8vw;width:95vw;pointer-events:none;transform-origin:90% 75%;animation:breeze 11s ease-in-out infinite alternate}
+.spray{position:absolute;top:20vw;left:7vw;width:91vw;pointer-events:none;transform-origin:90% 75%;animation:breeze 11s ease-in-out infinite alternate}
 @keyframes breeze{to{transform:rotate(1.25deg)}}
 .intro,.language{position:absolute}
 .intro{left:50%;top:13.3vw;width:46%}
@@ -53,7 +53,7 @@ p{color:#565656;margin:2.5vw 0 3vw;max-width:32em}
 .poem div:last-of-type{text-align:right;padding-right:1vw}
 .left,.right,footer img{position:absolute}
 .left{width:37vw;left:-6vw;bottom:4vw;transform:rotate(108deg)}
-.right{width:26vw;right:-6vw;bottom:17vw;transform:rotate(-34deg)}
+.right{width:20vw;right:1.5vw;bottom:20vw;transform:rotate(-34deg)}
 #seasons{padding:13vw 0 4vw;background:radial-gradient(ellipse 47% 19% at 50% 16%,#ffb8cb,transparent),radial-gradient(ellipse 20% 30% at left 46%,#ffc96090,transparent),radial-gradient(ellipse 25% 30% at right 68%,#ff8e9f80,transparent)}
 #seasons>h2,#seasons>p{text-align:center;margin-inline:auto}
 .collection{margin:8vw auto;width:75vw}
@@ -114,7 +114,7 @@ dialog .pill{width:100%;font-size:15px;padding:0 8px}
   .poem{padding:12vw 0 20vw}
   .poem b{margin:0 0 8vw 5vw}
   .left{bottom:14vw}
-  .right{bottom:29vw}
+  .right{bottom:31vw}
   #seasons{padding:22vw 0 14vw}
   .collection{width:92vw;margin:16vw auto 8vw}
   article,article:nth-child(even){width:100%;margin:12vw 0;padding:7vw 5vw;border-radius:6vw}
@@ -140,7 +140,7 @@ dialog .pill{width:100%;font-size:15px;padding:0 8px}
 @media(max-width:740px){
   .intro{padding-bottom:0;z-index:1}
   .art{position:relative;height:115vw;margin:2vw -5vw 3vw}
-  .spray{top:0;left:0;width:111%;height:108vw}
+  .spray{top:0;left:0;width:99%;height:103vw}
   .chips{top:48vw}
 }
 article img,footer img{pointer-events:none}
@@ -150,7 +150,7 @@ article img,footer img{pointer-events:none}
 }
 .poem div:first-of-type{padding:0 1.6vw}
 @media(max-width:740px){
-  .chip{width:54vw;font-size:3.5vw;background-color:#482d1f33}
+  .chip{width:58vw;font-size:3.35vw;background-color:#482d1f33}
 }
 @media(min-width:741px) and (max-width:1020px){
   .intro{top:15vw}
@@ -227,3 +227,15 @@ footer p{margin:0 auto}
   footer h3{max-width:none;margin:0}
 }
 @media(max-width:360px){header{padding-left:10px}header .pill{font-size:11px}}
+
+.flower-wave {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;overflow:hidden;pointer-events:none
+}
+.flower-wave img {position:absolute;aspect-ratio:1;object-fit:contain}
+@media (prefers-reduced-motion:no-preference) {
+  .chip:active {scale:.96;transition-duration:.1s}
+  dialog[open].blooming {animation:rise .36s var(--settle) .46s backwards}
+  dialog.blooming::backdrop {animation:shade .45s ease .18s backwards}
+}
+@keyframes shade {from{opacity:0}}
