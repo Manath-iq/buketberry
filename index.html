@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6edef">
+<title>Buketberry — цветы с доставкой в Нижнекамске</title>
+<meta name="description" content="Buketberry — три круглосуточных салона в Нижнекамске. Букеты, цветочные корзины и подарки. Доставка по городу с 8:00 до 22:00.">
+<link rel="icon" href="assets/poppy.webp">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="bud" viewBox="0 0 24 24"><path d="M12 21C3 19 3 12 3 5c5 2 9 5 9 12 0-7 4-10 9-12 0 7 0 14-9 16ZM7 7l5-5 5 5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<header>
+<a class="logo" href="#top">Buketberry</a>
+<a class="location" href="#contacts"><svg><use href="#pin"/></svg>Нижнекамск · 24/7</a>
+<nav id="nav"><a href="#feelings">Язык цветов</a><a href="#about">Наши букеты</a><a href="#seasons">Сезонные букеты</a><a href="#contacts">Контакты</a></nav>
+<button class="pill" data-pick>Заказать букет</button>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"></button>
+</header>
+<main>
+<section class="hero">
+<div aria-hidden="true" class="back">buketberry</div>
+
+<div class="intro">
+<h1>Цветы с доставкой<br>по Нижнекамску</h1>
+<p>Собираем букеты круглосуточно. Добавим к цветам мягкую игрушку или соберём композицию в корзине.</p>
+<a class="pill" href="#about">Выбрать букет</a>
+</div>
+<div class="art"><img class="spray" src="assets/hero.webp" alt="" fetchpriority="high"><div class="chips"></div></div>
+<div class="language" id="feelings">
+<div class="label"><svg><use href="#bud"/></svg>Букеты с посланием</div>
+<h2>Как сказать<br>о том, для чего<br>не хватает слов?</h2>
+<p>Начните с одного цветка. Вокруг него мы соберём букет в ваших оттенках.</p>
+<button class="pill" data-pick>Собрать свой букет</button>
+</div>
+
+</section>
+<section class="poem" aria-label="Делитесь чувствами">
+<b>Делитесь чувствами</b>
+<div>Любовь, <img loading="lazy" src="assets/poppy.webp" alt="">радость,</div>
+<div>нежность,</div>
+<div>забота,</div>
+<div>восхищение</div>
+<img loading="lazy" class="left" src="assets/peony.webp" alt="">
+<img loading="lazy" class="right" src="assets/sun.webp" alt="">
+</section>
+<section id="about">
+<h2>Букеты Buketberry</h2>
+<p>Выберите работу флориста. Уточним, какие цветы есть сегодня, и подберём замену, если нужно.</p>
+<div class="gallery"></div>
+<a class="pill" href="https://t.me/buketberry_nk" target="_blank" rel="noopener">Ещё букеты в Telegram <svg><use href="#up"/></svg></a>
+</section>
+<section id="seasons">
+<h2>У каждого сезона<br>свои цветы</h2>
+<div class="collection"></div>
+<p>Букеты на картинках — идеи для вдохновения.<br>Состав и стоимость уточните у флориста.</p>
+</section>
+</main>
+<footer id="contacts">
+<img loading="lazy" src="assets/rose.webp" alt="">
+<h2>Салоны Buketberry</h2>
+<strong>Нижнекамск · Круглосуточно</strong>
+<div class="shops">
+<div><a href="https://yandex.ru/maps/?text=Нижнекамск%20проспект%20Химиков%2034Б" target="_blank" rel="noopener">пр. Химиков, 34Б <svg><use href="#up"/></svg></a>
+<small>Остановка «Аркада»</small><a class="phone" href="tel:+79872222272">+7 (987) 222-22-72</a></div>
+<div><a href="https://yandex.ru/maps/?text=Нижнекамск%20проспект%20Шинников%2061Г" target="_blank" rel="noopener">пр. Шинников, 61Г <svg><use href="#up"/></svg></a>
+<small>Остановка «Школа № 25»</small><a class="phone" href="tel:+79872227202">+7 (987) 222-72-02</a></div>
+<div><a href="https://yandex.ru/maps/?text=Нижнекамск%20проспект%20Сююмбике%207А" target="_blank" rel="noopener">пр. Сююмбике, 7А <svg><use href="#up"/></svg></a>
+<small>У «Рамус Молла»</small><a class="phone" href="tel:+79872220225">+7 (987) 222-02-25</a></div>
+</div>
+<h3>Доставка с 8:00 до 22:00</h3>
+<p>Готовые букеты и композиции из наличия доставим по городу бесплатно. Для остальных заказов доставка стоит 150 ₽. Время согласуйте с флористом.</p>
+<div class="social"><a href="https://t.me/buketberry_nk">Telegram ↗</a><a href="https://vk.ru/flowers_buketmerry">ВКонтакте ↗</a></div>
+<a class="pill" href="#top">Наверх ↑</a>
+</footer>
+<dialog aria-labelledby="order">
+<button class="close" aria-label="Закрыть">×</button>
+<img alt="">
+<h2 id="order">Ваш букет</h2>
+<p></p>
+<label for="wish">Пожелания флористу</label>
+<textarea id="wish" rows="4"></textarea>
+<button class="copy" aria-live="polite">Скопировать текст</button>
+<p>Отправьте текст в сообщения ВКонтакте или позвоните в удобный салон.</p>
+<a class="pill" href="https://vk.me/club165778767" target="_blank" rel="noopener">Открыть ВКонтакте <svg><use href="#up"/></svg></a>
+<label for="shop">Салон для звонка</label>
+<select id="shop"></select>
+<a class="pill call"></a>
+</dialog>
+</body>
+</html>
